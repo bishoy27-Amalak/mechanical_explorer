@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ major.name }}{% endblock %}
+
+{% block content %}
+<div class="major-details-page">
+    <div class="major-definition">
+        <h1>{{ major.name }}</h1>
+        <p>{{ major.description }}</p>
+    </div>
+
+    <h3>Key Courses:</h3>
+    <ul class="key-courses">
+        {% for course in major.courses %}
+            <li>{{ course }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Career Paths:</h3>
+    <div class="career-paths">
+        {% for career in major.career_paths %}
+            <div class="career-path">{{ career }}</div>
+        {% endfor %}
+    </div>
+
+    <a href="{{ url_for('majors_page') }}" class="btn btn-secondary mt-3">Back to Majors</a>
+</div>
+<a href="{{ url_for('quiz') }}" class="quiz-start-btn">What's My Major?</a>
+{% endblock %}

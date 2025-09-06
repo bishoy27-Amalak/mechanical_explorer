@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<div class="index-page">
+
+    <!-- ✅ Hero Section -->
+    <div class="hero-section">
+        <div class="hero-overlay">
+            <h1 class="hero-title">Welcome to Mechanical Explorer</h1>
+            <p class="hero-subtitle">Discover your path in Mechanical Engineering</p>
+        </div>
+    </div>
+
+    <!-- ✅ Main Content -->
+    <div class="container" style="margin-top: 40px;">
+        <h3>Mechanical Core Courses (Prerequisites):</h3>
+        <div class="prerequisite-container">
+            <div class="prerequisite-box">Thermodynamics</div>
+            <div class="prerequisite-box">Strength of Materials</div>
+            <div class="prerequisite-box">Fluid Mechanics</div>
+            <div class="prerequisite-box">Dynamics</div>
+            <div class="prerequisite-box">Materials Science</div>
+        </div>
+
+        <form method="POST" class="p-3 border rounded main-form" style="margin-top: 30px;">
+            <div class="mb-3">
+                <label for="name" class="form-label">Your Name:</label>
+                <input type="text" id="name" name="name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Are you willing to take the above prerequisites in Mechanical Engineering?</label>
+                <div class="yes-no-container">
+                    <label class="yes-no-option">
+                        <input type="radio" name="willing" value="Yes" required>
+                        Yes
+                    </label>
+                    <label class="yes-no-option">
+                        <input type="radio" name="willing" value="No" required>
+                        No
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Continue</button>
+        </form>
+    </div>
+
+    <!-- Button to View Comments -->
+    <div style="position: fixed; bottom: 20px; left: 20px; z-index: 1000;">
+        <a href="{{ url_for('view_comments') }}" class="btn btn-info">View User Comments</a>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,191 @@
+{% extends "layout.html" %}
+
+{% block title %}Find My Major{% endblock %}
+
+{% block content %}
+<div class="container py-4 quiz-page">
+    <h1 class="mb-4">Find Your Perfect Major</h1>
+
+    <form method="POST" class="mb-4 quiz-container">
+        <h3 class="mb-3">Select Your Interests:</h3>
+
+        <div class="quiz-options">
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="programming">
+                <span>Programming</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="automation">
+                <span>Automation</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="moving parts">
+                <span>Moving Parts</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="electronics">
+                <span>Electronics</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="flight">
+                <span>Flight</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="space">
+                <span>Space</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="manufacturing">
+                <span>Manufacturing</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="materials">
+                <span>Materials</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="power">
+                <span>Power</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="energy">
+                <span>Energy</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="environment">
+                <span>Environment</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="marine">
+                <span>Marine</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="water">
+                <span>Water</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="supply chain">
+                <span>Supply Chain</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="industrial">
+                <span>Industrial Systems</span>
+            </label>
+            <label class="quiz-option">
+                <input type="checkbox" name="interest" value="logistics">
+                <span>Logistics</span>
+            </label>
+        </div>
+
+        <button type="submit" class="submit-btn">Find My Major</button>
+    </form>
+
+    {% if result %}
+    <h2 class="mb-3 text-success">Best Match: {{ result }}</h2>
+    {% if breakdown %}
+    <h3>Match Breakdown:</h3>
+    <div class="mt-3">
+        {% for major, percent in breakdown %}
+        <p><strong>{{ major }}</strong>: {{ percent }}%</p>
+        <div class="progress mb-3" style="height: 24px;">
+            <div
+                class="progress-bar {% if loop.index0 == 0 %}bg-success{% else %}bg-info{% endif %}"
+                role="progressbar"
+                style="width: {{percent }}%;"
+                aria-valuenow="{{ percent|int }}"
+                aria-valuemin="0"
+                aria-valuemax="100"
+            >
+                {{ percent }}%
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="feedback-section">
+        <h3>We value your feedback!</h3>
+        <button id="show-feedback" class="btn btn-info">Leave a Comment</button>
+        <div id="feedback-form" style="display:none; margin-top:20px;">
+            <form method="POST" action="{{ url_for('feedback') }}">
+                <div class="mb-3">
+                    <label for="major" class="form-label">Major:</label>
+                    <input type="text" name="major" id="major" class="form-control" value="{{ result }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="comment" class="form-label">Your Comment:</label>
+                    <textarea name="comment" id="comment" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Your Rating:</label>
+                    <div class="star-rating">
+                        <span class="star" data-value="1">&#9733;</span>
+                        <span class="star" data-value="2">&#9733;</span>
+                        <span class="star" data-value="3">&#9733;</span>
+                        <span class="star" data-value="4">&#9733;</span>
+                        <span class="star" data-value="5">&#9733;</span>
+                    </div>
+                    <input type="hidden" name="rating" id="rating" required>
+                </div>
+                <button type="submit" class="btn btn-success">Submit Feedback</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+document.getElementById('show-feedback').addEventListener('click', function() {
+    document.getElementById('feedback-form').style.display = 'block';
+});
+
+// Star rating logic
+const stars = document.querySelectorAll('.star-rating .star');
+const ratingInput = document.getElementById('rating');
+stars.forEach(star => {
+    star.addEventListener('mouseover', () => {
+        stars.forEach(s => {
+            if (parseInt(s.dataset.value) <= parseInt(star.dataset.value)) {
+                s.classList.add('hovered');
+            } else {
+                s.classList.remove('hovered');
+            }
+        });
+    });
+    star.addEventListener('click', () => {
+        ratingInput.value = star.dataset.value;
+        stars.forEach(s => {
+            if (parseInt(s.dataset.value) <= parseInt(star.dataset.value)) {
+                s.classList.add('selected');
+            } else {
+                s.classList.remove('selected');
+            }
+        });
+    });
+});
+document.querySelector('.star-rating').addEventListener('mouseleave', () => {
+    stars.forEach(s => s.classList.remove('hovered'));
+});
+
+function applyTheme() {
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+        document.getElementById('theme-btn').textContent = '☀️ Light Mode';
+    } else {
+        document.body.classList.remove('dark-mode');
+        document.getElementById('theme-btn').textContent = '🌙 Dark Mode';
+    }
+}
+applyTheme();
+document.getElementById('theme-btn').addEventListener('click', function() {
+    if (document.body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'light');
+    } else {
+        localStorage.setItem('theme', 'dark');
+    }
+    applyTheme();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block title %}Mechanical Engineering Majors{% endblock %}
+
+{% block content %}
+<div class="majors-page">
+    <div class="container">
+        <h1 class="text-center" style="margin-bottom: 30px;">Explore Mechanical Engineering Majors</h1>
+
+        <div class="majors-container">
+            <a href="{{ url_for('major_details', major_name='Mechatronics') }}" class="major-card major-mechatronics">
+                <div class="major-title">Mechatronics</div>
+            </a>
+
+            <a href="{{ url_for('major_details', major_name='Robotics') }}" class="major-card major-robotics">
+                <div class="major-title">Robotics</div>
+            </a>
+
+            <a href="{{ url_for('major_details', major_name='Aerospace Engineering') }}" class="major-card major-aerospace">
+                <div class="major-title">Aerospace Engineering</div>
+            </a>
+
+            <a href="{{ url_for('major_details', major_name='Environmental and Marine Engineering') }}" class="major-card major-marine-environmental">
+                <div class="major-title">Environmental & Marine Engineering</div>
+            </a>
+
+            <a href="{{ url_for('major_details', major_name='Power Engineering') }}" class="major-card major-power">
+                <div class="major-title">Power Engineering</div>
+            </a>
+
+            <a href="{{ url_for('major_details', major_name='Manufacturing and Materials') }}" class="major-card major-manufacturing">
+                <div class="major-title">Manufacturing & Materials</div>
+            </a>
+
+            <a href="{{ url_for('major_details', major_name='Industrial and Supply Chain Engineering') }}" class="major-card major-supply-chain">
+                <div class="major-title">Industrial & Supply Chain Engineering</div>
+            </a>
+        </div>
+
+        <!-- ✅ Start Quiz Button -->
+        <div class="text-center" style="margin-top: 40px;">
+            <a href="{{ url_for('quiz') }}" class="quiz-start-btn">What's my major?</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

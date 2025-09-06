@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block title %}User Feedback{% endblock %}
+
+{% block content %}
+<h2 class="career-header">Your Career Starts with US !! </h2>
+<div class="comments-container">
+    {% if comments %}
+        {% for c in comments %}
+            <div class="comment-box">
+                <p><strong>Major:</strong> {{ c['Major'] }}</p>
+                <p><strong>Comment:</strong> {{ c['Comment'] }}</p>
+                <p><strong>Rating:</strong> ⭐ {{ c['Rating'] }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No feedback yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

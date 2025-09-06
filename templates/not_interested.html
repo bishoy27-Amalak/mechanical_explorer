@@ -1,0 +1,7 @@
+{% extends "layout.html" %}
+{% block title %}Not Interested{% endblock %}
+{% block content %}
+<h1>Hello, {{ name }}!</h1>
+<p>Maybe your passion lies in other majors outside Mechanical Engineering.</p>
+<a href="{{ url_for('index') }}" class="btn btn-primary mt-3">Go Back</a>
+{% endblock %}
